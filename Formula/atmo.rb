@@ -1,28 +1,37 @@
 class Atmo < Formula
   desc "Command-line tools and local MCP server for the Atmosphere"
   homepage "https://github.com/flo-bit/atmo-cli"
-  version "0.2.0"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/flo-bit/atmo-cli/releases/download/v#{version}/atmo-darwin-arm64.tar.gz"
-      sha256 "6de8c9b5f8accb2964d4c15fdc9a2acd38ce2830cfdfcbc453c02ca3fdd32260"
+      sha256 "63f1a6038107ace0e54f4e2561df01fa983e0e9dd43e4d57b9e0b385743f38a6"
     else
       url "https://github.com/flo-bit/atmo-cli/releases/download/v#{version}/atmo-darwin-x64.tar.gz"
-      sha256 "dda6ebcaad55b083b8a2dd2c86b2031071af63a8e111e5d6f279fa16809e0ff2"
+      sha256 "f3cdf3231c812e23ebfee3783487d1a7a55e742e7e1067a1060033d1811e5432"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/flo-bit/atmo-cli/releases/download/v#{version}/atmo-linux-arm64.tar.gz"
-      sha256 "a1d0304c9c377e18ad6a40ee72333dbae5836b928e64735fb891d534b8784b21"
+      sha256 "31d1d91904ef9c6f5b262b3765dfa37abda78ac74f0bf67c211645d95f85f914"
     else
       url "https://github.com/flo-bit/atmo-cli/releases/download/v#{version}/atmo-linux-x64.tar.gz"
-      sha256 "060af2ac3f7f01b0fc6d11b349076f9bcd4392ad83bbbbcbb8cc77249c64fe6e"
+      sha256 "fc91bac0d53f623c8ec4fa11e204117c59d866e7f884a92d52c5998c5f09bae4"
     end
-    depends_on "libsecret"
+  end
+
+  def caveats
+    return unless OS.linux?
+
+    <<~EOS
+      Sign-in needs the distribution's libsecret (Ubuntu/Debian: libsecret-1-0,
+      Fedora: libsecret) and an unlocked Secret Service on the session bus.
+      A Homebrew-only libsecret may not be visible to the system loader.
+    EOS
   end
 
   def install
