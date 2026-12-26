@@ -1,26 +1,26 @@
 class Atmo < Formula
   desc "Command-line tools and local MCP server for the Atmosphere"
   homepage "https://github.com/flo-bit/atmo-cli"
-  version "0.2.2"
+  version "0.2.3"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/flo-bit/atmo-cli/releases/download/v#{version}/atmo-darwin-arm64.tar.gz"
-      sha256 "c31d6a0b347cf6a8784a58c6b87e168c5ad7e0d4117426a6e5e85e284f16695e"
+      sha256 "232eeb17d5a2d6a97c728d7a2781fbd30ccf698c2400c95bb5cbfb761168ec28"
     else
       url "https://github.com/flo-bit/atmo-cli/releases/download/v#{version}/atmo-darwin-x64.tar.gz"
-      sha256 "3bd36b1f816ccc0f38af563da984741931aa52bf93f9808687748cce954f9544"
+      sha256 "21a02ad9f866c65efbaf18550656e983956493157da89f06fa247e89f802a70f"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/flo-bit/atmo-cli/releases/download/v#{version}/atmo-linux-arm64.tar.gz"
-      sha256 "368ab2d9cf24a05eaed651555b25c83e93f5c43adf89a73c7005060d8ff297f1"
+      sha256 "b1c19a80b83413f0d656e5c29dd592c999b36b8067b609c03d51af2a06ae496c"
     else
       url "https://github.com/flo-bit/atmo-cli/releases/download/v#{version}/atmo-linux-x64.tar.gz"
-      sha256 "1cb09bc2d9f8014f4db6df2d0d33897c82c42a435eb318a4f6f7aacb65c5210e"
+      sha256 "893d48ecdec72050a898e613c50aa4e252850e24f0672fd391a39f630dfbb534"
     end
   end
 
